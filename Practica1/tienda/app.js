@@ -1,13 +1,8 @@
 import { Cart } from './models/Cart.js';
 
-// Instanciamos el carrito (lee automáticamente la clave "cart" de localStorage)
 const myCart = new Cart();
 
-// ---------------------------------------------------------------
-// Catálogo de productos de prueba (RF-01: mínimo 10)
-// Las imágenes de los ids 5 al 10 son de relleno (picsum): cámbialas
-// por las que quieras.
-// ---------------------------------------------------------------
+
 const productos = [
   {
     id: 1,
@@ -71,9 +66,7 @@ const productos = [
   }
 ];
 
-// ---------------------------------------------------------------
-// Referencias al DOM
-// ---------------------------------------------------------------
+
 const catalogoContainer = document.getElementById('catalogoContainer');
 const badge = document.getElementById('cart-badge');
 const openCartBtn = document.getElementById('open-cart-btn');
@@ -82,11 +75,8 @@ const cartPanel = document.getElementById('cart-panel');
 const cartItemsContainer = document.getElementById('cart-items');
 const cartTotal = document.getElementById('cart-total');
 
-// ---------------------------------------------------------------
-// Catálogo (US 1.1)
-// ---------------------------------------------------------------
+
 const renderizarProductos = (listaProductos) => {
-  // uso de .map() para generar el HTML de cada tarjeta
   catalogoContainer.innerHTML = listaProductos.map(producto => `
     <div class="card">
       <img src="${producto.imagen}" alt="${producto.nombre}">
@@ -97,18 +87,13 @@ const renderizarProductos = (listaProductos) => {
   `).join('');
 };
 
-// ---------------------------------------------------------------
-// Contador del ícono del carrito (RF-04, RF-08)
-// ---------------------------------------------------------------
+
 const actualizarContador = () => {
-  // .reduce() suma las cantidades de todos los items
   badge.textContent = myCart.getItems()
     .reduce((total, item) => total + item.quantity, 0);
 };
 
-// ---------------------------------------------------------------
-// Panel del carrito: + / - / eliminar / total (US 2.2)
-// ---------------------------------------------------------------
+
 const renderizarCarrito = () => {
   const items = myCart.getItems();
 
@@ -132,26 +117,19 @@ const renderizarCarrito = () => {
     `).join('');
   }
 
-  // RF-12: el total se recalcula cada vez que se pinta el carrito
   cartTotal.textContent = `$${myCart.getTotal().toFixed(2)}`;
 };
 
-// Refresca todo lo visual que depende del carrito
 const actualizarVista = () => {
   actualizarContador();
   renderizarCarrito();
 };
 
-// ---------------------------------------------------------------
-// Eventos
-// ---------------------------------------------------------------
 
-// Agregar al carrito (un solo listener para todos los botones)
 catalogoContainer.addEventListener('click', (e) => {
   const btn = e.target.closest('.btn-add');
   if (!btn) return;
 
-  // dataset devuelve texto, por eso se convierte a número
   const producto = productos.find(p => p.id === Number(btn.dataset.id));
 
   myCart.addItem({
@@ -164,7 +142,6 @@ catalogoContainer.addEventListener('click', (e) => {
   actualizarVista();
 });
 
-// Botones + / − / eliminar dentro del panel del carrito
 cartItemsContainer.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-action]');
   if (!btn) return;
@@ -176,7 +153,6 @@ cartItemsContainer.addEventListener('click', (e) => {
   if (btn.dataset.action === 'increase') {
     myCart.updateQuantity(id, item.quantity + 1);
   } else if (btn.dataset.action === 'decrease') {
-    // si llega a 0, Cart lo elimina solo
     myCart.updateQuantity(id, item.quantity - 1);
   } else if (btn.dataset.action === 'delete') {
     myCart.removeItem(id);
@@ -185,7 +161,6 @@ cartItemsContainer.addEventListener('click', (e) => {
   actualizarVista();
 });
 
-// Abrir y cerrar el panel del carrito
 openCartBtn.addEventListener('click', () => {
   cartPanel.classList.add('open');
 });
@@ -194,8 +169,6 @@ closeCartBtn.addEventListener('click', () => {
   cartPanel.classList.remove('open');
 });
 
-// ---------------------------------------------------------------
-// Inicio: pinta el catálogo y restaura el carrito (RF-08)
-// ---------------------------------------------------------------
+
 renderizarProductos(productos);
 actualizarVista();

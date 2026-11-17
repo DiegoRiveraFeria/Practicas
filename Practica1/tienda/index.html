@@ -31,7 +31,6 @@
       padding-bottom: 50px;
     }
 
-    /* ---------- Header ---------- */
     .main-header {
       display: flex;
       justify-content: space-between;
@@ -45,7 +44,6 @@
 
     .logo { font-size: 1.25rem; font-weight: 700; color: #0f172a; }
 
-    /* ---------- Botón del carrito ---------- */
     .nav-btn-cart {
       position: relative;
       display: inline-flex;
@@ -96,7 +94,6 @@
       z-index: 10;
     }
 
-    /* ---------- Catálogo (grid responsivo) ---------- */
     .catalog {
       width: 90%;
       max-width: 1200px;
@@ -259,7 +256,6 @@
   <header class="main-header">
     <h1 class="logo">Mi Tienda</h1>
 
-    <!-- Botón del carrito con contador -->
     <button id="open-cart-btn" class="nav-btn-cart" aria-label="Ver Carrito">
       <div class="cart-icon-wrapper">
         <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -273,10 +269,8 @@
     </button>
   </header>
 
-  <!-- Catálogo generado por JS -->
   <div class="catalog" id="catalogoContainer"></div>
 
-  <!-- Panel del carrito (Sprint 1: modificar y eliminar ítems) -->
   <aside id="cart-panel" class="cart-panel">
     <div class="cart-panel-header">
       <h2>Tu carrito</h2>
