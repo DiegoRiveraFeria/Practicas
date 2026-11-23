@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Carrito</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="main-header">
+    <h1 class="logo">Mi Tienda</h1>
+    <a href="index.html" class="nav-btn-cart">← Volver al catálogo</a>
+  </header>
+
+  <main class="carrito-contenedor">
+    <!-- Mensaje cuando no hay productos (PRACTICA-14) -->
+    <div id="carrito-vacio" class="tarjeta-vacia" style="display: none;">
+      <h2>Tu carrito está vacío</h2>
+      <p>Aún no has agregado productos desde la tienda.</p>
+      <a href="index.html" class="btn-volver">Volver al catálogo</a>
+    </div>
+
+    <!-- Tabla y desglose cuando sí hay productos (PRACTICA-12 y 13) -->
+    <div id="contenido-carrito">
+      <h2 class="titulo-seccion">Detalle de tu Carrito</h2>
+
+      <table class="tabla-carrito">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Precio unitario</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-productos">
+          <!-- Aquí JavaScript meterá las filas -->
+        </tbody>
+      </table>
+
+      <!-- Desglose financiero con IVA (PRACTICA-13) -->
+      <div class="resumen-compra">
+        <h3>Desglose de compra</h3>
+        <div class="linea-desglose">
+          <span>Subtotal:</span>
+          <span>$<span id="subtotal-compra">0.00</span></span>
+        </div>
+        <div class="linea-desglose">
+          <span>IVA (16%):</span>
+          <span>$<span id="iva-compra">0.00</span></span>
+        </div>
+        <hr>
+        <div class="linea-desglose total-texto">
+          <span>Total General:</span>
+          <span>$<span id="total-general">0.00</span></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="carrito.js"></script>
+</body>
+</html>
