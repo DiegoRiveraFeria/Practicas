@@ -9,6 +9,8 @@ const tablaCuerpo = document.getElementById('tabla-productos');
 const textoSubtotal = document.getElementById('subtotal-compra');
 const textoIva = document.getElementById('iva-compra');
 const textoTotal = document.getElementById('total-general');
+const btnFinalizar = document.getElementById('btn-finalizar');
+const seccionCheckout = document.getElementById('seccion-checkout');
 
 //validar si el carrito está vacío (PRACTICA-14)
 if (productos.length === 0) {
@@ -49,3 +51,7 @@ if (productos.length === 0) {
   textoIva.textContent = iva.toFixed(2);
   textoTotal.textContent = totalGeneral.toFixed(2);
 }
+btnFinalizar.addEventListener('click', function () {
+  seccionCheckout.style.display = 'block';
+  seccionCheckout.scrollIntoView({ behavior: 'smooth' });
+});

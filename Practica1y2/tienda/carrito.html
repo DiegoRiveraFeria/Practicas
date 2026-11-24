@@ -54,8 +54,29 @@
           <span>Total General:</span>
           <span>$<span id="total-general">0.00</span></span>
         </div>
-        <a href="finalizar_compra.html" class="btn-finalizar">Finalizar compra</a>
+        <button type="button" id="btn-finalizar" class="btn-checkout">Finalizar Compra</button>
       </div>
+<section id="seccion-checkout" class="contenedor-formulario" style="display: none;">
+  <h3>Datos personales para el envío</h3>
+  <form id="form-checkout">
+    <div class="campo-form">
+      <label for="nombre-cliente">Nombre completo:</label>
+      <input type="text" id="nombre-cliente" required placeholder="Ej. Diego Rivera">
+    </div>
+
+    <div class="campo-form">
+      <label for="correo-cliente">Correo electrónico:</label>
+      <input type="email" id="correo-cliente" required placeholder="correo@ejemplo.com">
+    </div>
+
+    <div class="campo-form">
+      <label for="direccion-cliente">Dirección de entrega:</label>
+      <input type="text" id="direccion-cliente" required placeholder="Calle, número, colonia">
+    </div>
+
+    <button type="submit" class="btn-checkout">Confirmar Pedido</button>
+  </form>
+</section>
     </div>
   </main>
 
