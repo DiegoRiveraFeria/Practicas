@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Usuarios</title>
+  </head>
+  <body>
+    <main class="auth-wrapper">
+      <section class="auth-card">
+        <nav class="tabs">
+          <button type="button" class="tab active" data-view="register-view">Registrar</button>
+          <button type="button" class="tab" data-view="list-view">Consultar</button>
+        </nav>
+
+        <div id="register-view" class="view">
+          <header class="auth-header">
+            <h1>Crear usuario</h1>
+            <p>Todos los campos son obligatorios</p>
+          </header>
+
+          <form id="register-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" />
+              <span class="field-error" data-error-for="nombre"></span>
+            </div>
+            <div class="field">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" autocomplete="email" />
+              <span class="field-error" data-error-for="correo"></span>
+            </div>
+            <div class="field">
+              <label for="password">Contraseña</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" />
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+            <div class="field">
+              <label for="preguntaSecreta">Pregunta secreta</label>
+              <input id="preguntaSecreta" name="preguntaSecreta" type="text" placeholder="Ej. Nombre de tu mascota" />
+              <span class="field-error" data-error-for="preguntaSecreta"></span>
+            </div>
+            <div class="field">
+              <label for="respuestaSecreta">Respuesta secreta</label>
+              <input id="respuestaSecreta" name="respuestaSecreta" type="password" autocomplete="off" />
+              <span class="field-error" data-error-for="respuestaSecreta"></span>
+            </div>
+            <button type="submit" class="btn-submit" id="submit-btn">Registrar</button>
+          </form>
+        </div>
+
+        <div id="list-view" class="view" hidden>
+          <header class="auth-header">
+            <h1>Usuarios</h1>
+            <p>Busca por ID, nombre o correo</p>
+          </header>
+
+          <form id="search-form" class="search-form">
+            <input id="search" type="search" aria-label="Buscar usuario" placeholder="Buscar..." />
+            <button type="submit" class="btn-small">Buscar</button>
+          </form>
+
+          <p id="list-status" class="list-status"></p>
+          <ul id="user-list" class="user-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-card" id="modal-card">
+        <h2 id="modal-title">Aviso</h2>
+        <p id="modal-message"></p>
+        <button type="button" class="btn-modal" id="modal-close-btn">Aceptar</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

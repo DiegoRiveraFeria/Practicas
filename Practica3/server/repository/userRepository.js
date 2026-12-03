@@ -32,12 +32,23 @@ export async function readUsers() {
   await ensureUsersFile();
   const raw = await fs.readFile(USERS_PATH, 'utf-8');
   const parsed = JSON.parse(raw);
-  return Array.isArray(parsed) ? parsed : [];
+  // Si el archivo está dañado lanzamos error, para no sobrescribir los datos
+  if (!Array.isArray(parsed)) {
+    throw new Error('users.json no contiene un arreglo de usuarios.');
+  }
+  return parsed;
 }
 
-export function writeUsers(users) {
+// Leer, modificar y guardar ocurre dentro de la misma cola,
+// así dos peticiones simultáneas no se pisan entre sí.
+export function updateUsers(change) {
   return serialize(async () => {
-    await ensureUsersFile();
-    await fs.writeFile(USERS_PATH, JSON.stringify(users, null, 2), 'utf-8');
+    const users = await readUsers();
+    const result = await change(users);
+    // Escritura atómica: primero un temporal y después se renombra
+    const tmpPath = `${USERS_PATH}.tmp`;
+    await fs.writeFile(tmpPath, JSON.stringify(users, null, 2), 'utf-8');
+    await fs.rename(tmpPath, USERS_PATH);
+    return result;
   });
 }

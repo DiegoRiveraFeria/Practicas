@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { readUsers, writeUsers } from '../repository/userRepository.js';
+import { readUsers, updateUsers } from '../repository/userRepository.js';
 import {
   hashPassword,
   sanitizeUser,
@@ -23,7 +23,10 @@ router.get('/', async (req, res, next) => {
         )
       : users;
 
-    return res.status(200).json(filtered.map(sanitizeUser));
+    // El listado solo lleva datos básicos
+    return res.status(200).json(
+      filtered.map(({ id, nombre, correo }) => ({ id, nombre, correo }))
+    );
   } catch (error) {
     next(error);
   }
@@ -59,29 +62,32 @@ router.post('/', async (req, res, next) => {
       });
     }
 
-    const users = await readUsers();
-    const exists = users.some((u) => u.correo.toLowerCase() === cleanData.correo);
-    if (exists) {
+    const newUser = await updateUsers((users) => {
+      const exists = users.some((u) => u.correo.toLowerCase() === cleanData.correo);
+      if (exists) return null;
+
+      const nextId =
+        users.length > 0 ? Math.max(...users.map((u) => Number(u.id) || 0)) + 1 : 1;
+
+      const user = {
+        id: nextId,
+        nombre: cleanData.nombre,
+        correo: cleanData.correo,
+        passwordHash: hashPassword(cleanData.password),
+        preguntaSecreta: cleanData.preguntaSecreta,
+        respuestaSecretaHash: hashPassword(cleanData.respuestaSecreta.toLowerCase())
+      };
+
+      users.push(user);
+      return user;
+    });
+
+    if (!newUser) {
       return res.status(409).json({
         success: false,
         message: 'El correo electrónico ya está registrado.'
       });
     }
-
-    const nextId =
-      users.length > 0 ? Math.max(...users.map((u) => Number(u.id) || 0)) + 1 : 1;
-
-    const newUser = {
-      id: nextId,
-      nombre: cleanData.nombre,
-      correo: cleanData.correo,
-      passwordHash: hashPassword(cleanData.password),
-      preguntaSecreta: cleanData.preguntaSecreta,
-      respuestaSecretaHash: hashPassword(cleanData.respuestaSecreta.toLowerCase())
-    };
-
-    users.push(newUser);
-    await writeUsers(users);
 
     return res.status(201).json({
       success: true,
