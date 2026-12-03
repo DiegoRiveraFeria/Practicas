@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "nombre": "Diego Rivera",
+    "correo": "diego@test.com",
+    "passwordHash": "2160c50e27caa1da4e952cd7b1eb8e1d:470309e90a3b20c3d550911d297dda32bde217f3160622dd222fb53264ac200ee5340e205406ab6f7c221c63ba164c922178929365207f66b89f8de0d48b26af",
+    "preguntaSecreta": "Nombre de tu mascota",
+    "respuestaSecretaHash": "c996858dc865e9c0a81e7b556df91066:92adf04efb27121b79036dd438af13e9ad6f44fa3a1613a24d8eebb86fc7f5ee8add0fdbdcdeba0c0c3ceb72d257e22b4dc61f20cb93471ddbf9081f1f0bb38f"
+  }
+]
