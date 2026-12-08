@@ -2,6 +2,8 @@ import './styles.css';
 import { validateRegisterForm } from './validator.js';
 import { createUserRequest, getUsersRequest, getUserRequest } from './api.js';
 import { createModalController } from './modal.js';
+import { initRecover } from './recover.js';
+import { initAuth } from './auth.js';
 
 const formEl = document.querySelector('#register-form');
 const submitBtnEl = document.querySelector('#submit-btn');
@@ -17,6 +19,8 @@ const modal = createModalController({
   messageEl: document.querySelector('#modal-message'),
   closeBtnEl: document.querySelector('#modal-close-btn')
 });
+initAuth({ modal });
+initRecover({ modal });
 
 // ---------- Cambio de vista ----------
 document.querySelectorAll('.tab').forEach((tab) => {

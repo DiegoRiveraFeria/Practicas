@@ -213,8 +213,29 @@ body {
   border-radius: 8px;
   padding: 0.75rem;
 }
+.form-links {
+  margin-top: 1rem;
+  text-align: center;
+}
 
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+.link-btn:hover {
+  color: var(--primary-hover);
+}
 .user-list li div { display: grid; min-width: 0; overflow-wrap: anywhere; }
 .user-list li span { color: var(--muted); font-size: 0.85rem; }
 
 .modal-card p { white-space: pre-line; overflow-wrap: anywhere; }
+/* Evita que un display:flex/grid anule el atributo hidden */
+[hidden] { display: none !important; }
+
+.password-row { display: flex; gap: 0.5rem; }
+.password-row input { flex: 1; }

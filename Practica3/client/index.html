@@ -1,19 +1,98 @@
 <!doctype html>
 <html lang="es">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gestión de Usuarios</title>
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
     <main class="auth-wrapper">
       <section class="auth-card">
-        <nav class="tabs">
-          <button type="button" class="tab active" data-view="register-view">Registrar</button>
-          <button type="button" class="tab" data-view="list-view">Consultar</button>
-        </nav>
+        <nav class="tabs" id="main-tabs">
+  <button type="button" class="tab active" data-view="login-view">Iniciar sesión</button>
+  <button type="button" class="tab" data-view="register-view">Registrar</button>
+  <button type="button" class="tab" data-view="list-view">Consultar</button>
+</nav>
 
-        <div id="register-view" class="view">
+<div id="login-view" class="view">
+          <header class="auth-header">
+            <h1>Iniciar sesión</h1>
+          </header>
+          <form id="login-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="login-identificador">Correo electrónico</label>
+              <input id="login-identificador" name="identificador" type="email" autocomplete="email" />
+              <span class="field-error" data-error-for="identificador"></span>
+            </div>
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <div class="password-field">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" />
+                <button type="button" class="btn-small" id="toggle-password" aria-pressed="false">Mostrar</button>
+              </div>
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+            <button type="submit" class="btn-submit" id="login-btn">Entrar</button>
+          </form>
+          <p class="form-links">
+  <button type="button" class="link-btn" id="forgot-link">¿Olvidé mi contraseña?</button>
+</p>
+        </div>
+
+<div id="welcome-view" class="view" hidden>
+          <header class="auth-header">
+            <h1>Bienvenido, <span id="welcome-name"></span></h1>
+            <p>Sesión iniciada correctamente</p>
+          </header>
+          <button type="button" class="btn-submit" id="logout-btn">Cerrar sesión</button>
+        </div>
+
+        <div id="recover-view" class="view" hidden>
+          <header class="auth-header">
+            <h1>Recuperar contraseña</h1>
+            <p id="recover-subtitle">Ingresa tu correo para buscar tu pregunta secreta</p>
+          </header>
+
+          <form id="recover-email-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="recover-identificador">Correo electrónico</label>
+              <input id="recover-identificador" name="identificador" type="email" autocomplete="username" />
+              <span class="field-error" data-error-for="identificador"></span>
+            </div>
+            <button type="submit" class="btn-submit">Continuar</button>
+          </form>
+
+          <form id="recover-answer-form" class="auth-form" novalidate hidden>
+            <p class="recover-question" id="recover-question"></p>
+            <div class="field">
+              <label for="recover-respuesta">Tu respuesta</label>
+              <input id="recover-respuesta" name="respuestaSecreta" type="password" autocomplete="off" />
+              <span class="field-error" data-error-for="respuestaSecreta"></span>
+            </div>
+            <button type="submit" class="btn-submit">Verificar respuesta</button>
+          </form>
+
+          <form id="recover-reset-form" class="auth-form" novalidate hidden>
+            <div class="field">
+              <label for="recover-password">Nueva contraseña</label>
+              <input id="recover-password" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" />
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+            <div class="field">
+              <label for="recover-confirm">Confirmar contraseña</label>
+              <input id="recover-confirm" name="confirm" type="password" autocomplete="new-password" />
+              <span class="field-error" data-error-for="confirm"></span>
+            </div>
+            <button type="submit" class="btn-submit">Guardar contraseña</button>
+          </form>
+
+          <p class="form-links">
+            <button type="button" class="link-btn" id="recover-cancel">Volver al inicio de sesión</button>
+          </p>
+        </div>
+
+        <div id="register-view" class="view" hidden>
           <header class="auth-header">
             <h1>Crear usuario</h1>
             <p>Todos los campos son obligatorios</p>

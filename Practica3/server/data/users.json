@@ -3,8 +3,32 @@
     "id": 1,
     "nombre": "Diego Rivera",
     "correo": "diego@test.com",
-    "passwordHash": "2160c50e27caa1da4e952cd7b1eb8e1d:470309e90a3b20c3d550911d297dda32bde217f3160622dd222fb53264ac200ee5340e205406ab6f7c221c63ba164c922178929365207f66b89f8de0d48b26af",
+    "passwordHash": "ef2301b5af19e891c1ea6c5708cb124e:be90e0fc6a7cd38431f06d8a843fc28f3a281c29f2f380f425f43717e9c11109293fe510895960e1c2e9a93211a0b12a553f5e72c659fc6354f7334fa4bf258e",
     "preguntaSecreta": "Nombre de tu mascota",
-    "respuestaSecretaHash": "c996858dc865e9c0a81e7b556df91066:92adf04efb27121b79036dd438af13e9ad6f44fa3a1613a24d8eebb86fc7f5ee8add0fdbdcdeba0c0c3ceb72d257e22b4dc61f20cb93471ddbf9081f1f0bb38f"
+    "respuestaSecretaHash": "10880e3d671a3ed2bf43880892950810:e8d5176dd1072a56303cc1f3d8ba7a9c06e6729200c311b15f5b08990dea4d59a3d06e1be53d6bf61f85ef4e85def22994e1fdb4e27726762bb5061761da7b01"
+  },
+  {
+    "id": 2,
+    "nombre": "DIEGO FERIA",
+    "correo": "riveraferiadiego1@gmail.com",
+    "passwordHash": "f5987576fe6d2e9cee62675f4e153c61:c72973bc3a632a42be3ae71ac19100878c35b61d8c8d02c6d3a394981692e6dec289dd182d2fe7789fa5056cf137cfa6e2f5e8537d561b8119a4a4e87b577ae2",
+    "preguntaSecreta": "hola?",
+    "respuestaSecretaHash": "eca7ac4c5a70814a8de0875a962e3ba3:580321962bfcc3934f6cff0f56010b855b97c09767ece4dcd72ce2f7d82c994719b9129d404aa57d1dcfd76cec64beeee8e782602ae37d33ce38a960cd49c615"
+  },
+  {
+    "id": 3,
+    "nombre": "DIEGO FERIA",
+    "correo": "riveraferiadiego@gmail.com",
+    "passwordHash": "eebf45f7de132f77cfb24f87c0252c5d:e707020732e9e7d23a278b611998b63f410dc078513c8444b8186cea463632d22439001e18e5154712d48d05573bb1abadb71f3bf0ef45ddd2d8c477b90cfeb3",
+    "preguntaSecreta": "hola?",
+    "respuestaSecretaHash": "841be16137b0963e9bc7095cec9dfbd1:0210e2685424ae805548e576f64773be0d85c37c6d0610fe8473eadd9933362e675540b06f2de591480f94bab3f6a7abf729b8f62c515a3c352d5f8166a0205a"
+  },
+  {
+    "id": 4,
+    "nombre": "diego",
+    "correo": "rivera@gmail.com",
+    "passwordHash": "346440bb787e507d73b652cc37fa3bbd:a5f39e227bd9aeaa28151f8b0bbebe0fac620f255782d1d0e2691b7709f8674167d3d3f199f440c93265a5e98580a90d653bddbb39a8964e54653c3f0d2a21b9",
+    "preguntaSecreta": "Hola?",
+    "respuestaSecretaHash": "c8fe41c4b8dfd800bb5f42cf5a47850d:71803d33bce595051ff68f70a65cc446d96f95f9cfcba25f6587da315b16be1b7e7676191c8c5a34ec7a88a311bbaf3350367780e4467cd3c04e0ec639c41a76"
   }
 ]

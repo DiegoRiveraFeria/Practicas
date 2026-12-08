@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import router from './routes/users.js';
+import authRouter from './routes/auth.js';
 import { ensureUsersFile } from './repository/userRepository.js';
 
 const app = express();
@@ -17,7 +18,7 @@ app.get('/health', (req, res) => {
 
 // Rutas del CRUD de usuarios 
 app.use('/users', router);
-
+app.use('/auth', authRouter);
 // Manejador global de errores para que nunca se caiga el servidor
 app.use((err, req, res, next) => {
   console.error(err);
