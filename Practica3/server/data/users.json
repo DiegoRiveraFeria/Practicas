@@ -27,8 +27,29 @@
     "id": 4,
     "nombre": "diego",
     "correo": "rivera@gmail.com",
+    "rol": "admin",
     "passwordHash": "346440bb787e507d73b652cc37fa3bbd:a5f39e227bd9aeaa28151f8b0bbebe0fac620f255782d1d0e2691b7709f8674167d3d3f199f440c93265a5e98580a90d653bddbb39a8964e54653c3f0d2a21b9",
     "preguntaSecreta": "Hola?",
     "respuestaSecretaHash": "c8fe41c4b8dfd800bb5f42cf5a47850d:71803d33bce595051ff68f70a65cc446d96f95f9cfcba25f6587da315b16be1b7e7676191c8c5a34ec7a88a311bbaf3350367780e4467cd3c04e0ec639c41a76"
+  },
+  {
+    "id": 5,
+    "nombre": "diego",
+    "correo": "diego1@gmail.com",
+    "rol": "user",
+    "passwordHash": "74fde112cb380fb72eedbc9752d367a0:1e089790b45f8dc61e4c2e7212410c1d2c35e9d9097065cdda46325d82492a3d107ef8a8fa5926f28931d0e436d03b861fc04c7f3c6e64001e2686e97f87595f",
+    "preguntaSecreta": "Hola?",
+    "respuestaSecretaHash": "6acd7a57c9f911a483d6675bd718cb5b:12cd09b2da2f23e0aed5c503a3e650487012c0255f1e136c8b9bb1e669c7cb002df71823487bbf6aaa011bcf973373732810c334645c63c51ebe0fc9fe8d817a"
+  },
+  {
+    "id": 6,
+    "nombre": "diego",
+    "correo": "rivera@test.com",
+    "rol": "usuario",
+    "passwordHash": "5998c461195bbee9f5b6fd794bd82174:f8f9f42da3658ba9be245eaee4eabc1beb9a7cc9cc7710777abb41e03aa707f81436b5597c6a18f846f690cad8629cfa186a52f4076cfe1f0ed74de1aa57114f",
+    "preguntaSecreta": "¿En qué ciudad naciste?",
+    "respuestaSecretaHash": "234ebcf8361feee124796960efbc3d93:796cb2b0c92530a063d1ef7e821496eceaf1966f9f022b9c1db01fcd679456184e1c4cd4770434bc1ab1e288a6757aca1eabeaf623020fed88a923560cdf4846",
+    "createdAt": "2026-12-10T06:39:05.176Z",
+    "updatedAt": "2026-12-10T06:39:05.176Z"
   }
 ]

@@ -239,3 +239,286 @@ body {
 
 .password-row { display: flex; gap: 0.5rem; }
 .password-row input { flex: 1; }
+
+/* Asegura que elementos con display: flex/grid se oculten al tener [hidden] */
+[hidden] {
+  display: none !important;
+}
+
+/* --- DASHBOARD / CRUD USUARIOS --- */
+.dashboard-wrapper {
+  width: 100%;
+  max-width: 1040px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+.welcome-banner,
+.panel-card {
+  background-color: #1b2333;
+  border: 1px solid #2c374b;
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #34d399;
+  margin-bottom: 0.25rem;
+}
+
+#welcome-user-name {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.muted-text {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Botones del dashboard */
+.btn-primary-auto,
+.btn-secondary {
+  padding: 0.65rem 1.15rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary-auto {
+  background-color: #3b82f6;
+  border: 1px solid #3b82f6;
+  color: #ffffff;
+}
+
+.btn-primary-auto:hover {
+  background-color: #2563eb;
+}
+
+.btn-secondary {
+  background-color: #111827;
+  border: 1px solid #2c374b;
+  color: #e2e8f0;
+}
+
+.btn-secondary:hover {
+  border-color: #475569;
+  background-color: #1e293b;
+}
+
+.btn-danger {
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #f87171;
+}
+
+.btn-danger:hover {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: #ef4444;
+}
+
+/* Barra superior de la tabla y buscador */
+.panel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.panel-toolbar h2 {
+  font-size: 1.2rem;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.search-box {
+  flex: 1 1 260px;
+  max-width: 340px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #2c374b;
+  background-color: #111827;
+  color: #f8fafc;
+  font-size: 0.92rem;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* Tabla de usuarios */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.users-table th,
+.users-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid #2c374b;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.users-table th {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: rgba(17, 24, 39, 0.55);
+}
+
+.users-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.text-right {
+  text-align: right;
+}
+
+.actions-cell {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.25rem 1rem;
+  color: #94a3b8;
+}
+
+/* --- MODAL DE CREACIÓN / EDICIÓN --- */
+.modal-lg {
+  width: 100%;
+  max-width: 560px;
+  text-align: left;
+}
+
+.modal-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.modal-header-row h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #f8fafc;
+}
+
+.btn-icon {
+  background: transparent;
+  border: 1px solid #2c374b;
+  color: #94a3b8;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+}
+
+.btn-icon:hover {
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.password-wrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.password-wrapper input {
+  flex: 1;
+}
+
+.btn-toggle-pass {
+  background-color: #111827;
+  border: 1px solid #2c374b;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 0 0.8rem;
+  cursor: pointer;
+}
+
+.modal-lg select {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #2c374b;
+  background-color: #111827;
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.modal-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.welcome-role-row {
+  margin: 0.4rem 0 0.35rem;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.role-badge.is-admin {
+  background-color: rgba(59, 130, 246, 0.16);
+  color: #60a5fa;
+  border-color: rgba(59, 130, 246, 0.4);
+}

@@ -7,10 +7,23 @@ import {
   validateCreateUserPayload,
   validateUpdateUserPayload
 } from '../services/authService.js';
+import {
+  destroyUserSessions,
+  getSession,
+  getTokenFromRequest
+} from '../services/sessionService.js';
 
 const router = Router();
 
-// consultar listado de usuarios (y filtrar con ?q=texto por ID, nombre o correo)
+// Obtiene el usuario autenticado a partir del token Bearer enviado en la petición
+function getRequester(req, users) {
+  const token = getTokenFromRequest(req);
+  const session = getSession(token);
+  if (!session) return null;
+  return users.find((u) => String(u.id) === String(session.userId)) || null;
+}
+
+// US-03: Consultar listado de usuarios (y filtrar con ?q=texto por ID, nombre o correo)
 router.get('/', async (req, res, next) => {
   try {
     const users = await readUsers();
@@ -25,16 +38,14 @@ router.get('/', async (req, res, next) => {
         )
       : users;
 
-    // El listado solo lleva datos básicos
-    return res.status(200).json(
-      filtered.map(({ id, nombre, correo }) => ({ id, nombre, correo }))
-    );
+    // sanitizeUser elimina passwordHash y respuestaSecretaHash, y entrega rol y fechas
+    return res.status(200).json(filtered.map(sanitizeUser));
   } catch (error) {
     next(error);
   }
 });
 
-//consultar detalle de un usuario específico por ID
+// US-03: Consultar detalle de un usuario específico por ID
 router.get('/:id', async (req, res, next) => {
   try {
     const users = await readUsers();
@@ -53,7 +64,7 @@ router.get('/:id', async (req, res, next) => {
   }
 });
 
-//registrar usuario guardando contraseña y respuesta secreta con hash
+// US-02: Registrar usuario guardando contraseña, respuesta secreta con hash y rol
 router.post('/', async (req, res, next) => {
   try {
     const { errors, cleanData } = validateCreateUserPayload(req.body);
@@ -70,15 +81,19 @@ router.post('/', async (req, res, next) => {
 
       const nextId =
         users.length > 0 ? Math.max(...users.map((u) => Number(u.id) || 0)) + 1 : 1;
+      const now = new Date().toISOString();
 
       const user = {
         id: nextId,
         nombre: cleanData.nombre,
         correo: cleanData.correo,
+        rol: cleanData.rol,
         passwordHash: hashPassword(cleanData.password),
         preguntaSecreta: cleanData.preguntaSecreta,
-        respuestaSecretaHash: hashPassword(normalizeAnswer(cleanData.respuestaSecreta))
-            };
+        respuestaSecretaHash: hashPassword(normalizeAnswer(cleanData.respuestaSecreta)),
+        createdAt: now,
+        updatedAt: now
+      };
 
       users.push(user);
       return user;
@@ -99,7 +114,9 @@ router.post('/', async (req, res, next) => {
   } catch (error) {
     next(error);
   }
-});//actualizar usuario (si no mandan contraseña/respuesta, se conservan los hashes)
+});
+
+// US-04: Actualizar usuario (admin edita a cualquiera; usuario normal solo su propia cuenta)
 router.put('/:id', async (req, res, next) => {
   try {
     const { errors, cleanData } = validateUpdateUserPayload(req.body);
@@ -108,8 +125,16 @@ router.put('/:id', async (req, res, next) => {
     }
 
     const result = await updateUsers((users) => {
+      const requester = getRequester(req, users);
+      if (!requester) return { status: 401 };
+
       const user = users.find((u) => String(u.id) === String(req.params.id));
       if (!user) return { status: 404 };
+
+      const isAdmin = requester.rol === 'admin';
+      if (!isAdmin && String(requester.id) !== String(user.id)) {
+        return { status: 403 };
+      }
 
       const duplicated = users.some(
         (u) => u !== user && u.correo.toLowerCase() === cleanData.correo
@@ -124,14 +149,24 @@ router.put('/:id', async (req, res, next) => {
       user.nombre = cleanData.nombre;
       user.correo = cleanData.correo;
       user.preguntaSecreta = cleanData.preguntaSecreta;
+
+      // Solo un administrador puede asignar o cambiar el rol
+      if (isAdmin) {
+        user.rol = cleanData.rol;
+      }
+
       if (cleanData.password) user.passwordHash = hashPassword(cleanData.password);
       if (cleanData.respuestaSecreta) {
         user.respuestaSecretaHash = hashPassword(normalizeAnswer(cleanData.respuestaSecreta));
       }
+      user.updatedAt = new Date().toISOString();
+
       return { status: 200, user };
     });
 
     const messages = {
+      401: 'Inicia sesión para editar usuarios.',
+      403: 'No tienes permisos para editar otros usuarios.',
       404: 'Usuario no encontrado.',
       409: 'El correo electrónico ya está registrado.',
       400: 'Si cambias la pregunta secreta, debes escribir también la nueva respuesta.'
@@ -139,6 +174,7 @@ router.put('/:id', async (req, res, next) => {
     if (result.status !== 200) {
       return res.status(result.status).json({ success: false, message: messages[result.status] });
     }
+
     return res.status(200).json({
       success: true,
       message: 'Usuario actualizado correctamente.',
@@ -149,21 +185,40 @@ router.put('/:id', async (req, res, next) => {
   }
 });
 
-// Eliminar usuario
+// US-05: Eliminar usuario (solo permitido para administradores y no sobre sí mismos)
 router.delete('/:id', async (req, res, next) => {
   try {
-    const removed = await updateUsers((users) => {
+    const result = await updateUsers((users) => {
+      const requester = getRequester(req, users);
+      if (!requester) return { status: 401 };
+      if (requester.rol !== 'admin') return { status: 403 };
+
       const index = users.findIndex((u) => String(u.id) === String(req.params.id));
-      if (index === -1) return null;
-      return users.splice(index, 1)[0];
+      if (index === -1) return { status: 404 };
+
+      if (String(requester.id) === String(users[index].id)) {
+        return { status: 400 };
+      }
+
+      const [removed] = users.splice(index, 1);
+      return { status: 200, removed };
     });
 
-    if (!removed) {
-      return res.status(404).json({ success: false, message: 'Usuario no encontrado.' });
+    const messages = {
+      401: 'Inicia sesión para eliminar usuarios.',
+      403: 'Solo un administrador puede eliminar usuarios.',
+      400: 'No puedes eliminar tu propia cuenta activa.',
+      404: 'Usuario no encontrado.'
+    };
+    if (result.status !== 200) {
+      return res.status(result.status).json({ success: false, message: messages[result.status] });
     }
+
+    destroyUserSessions(result.removed.id);
     return res.status(200).json({ success: true, message: 'Usuario eliminado correctamente.' });
   } catch (error) {
     next(error);
   }
 });
+
 export default router;

@@ -8,7 +8,13 @@ import {
 } from './api.js';
 import { getToken, setToken, clearToken } from './session.js';
 
-export function initAuth({ modal }) {
+export function initAuth({ modal, onAuthenticated } = {}) {
+  const authWrapperEl = document.querySelector('.auth-wrapper');
+  const dashboardEl = document.querySelector('#view-dashboard');
+  const welcomeUserNameEl = document.querySelector('#welcome-user-name');
+  const welcomeUserRoleEl = document.querySelector('#welcome-user-role');
+  const welcomeUserEmailEl = document.querySelector('#welcome-user-email');
+
   const tabsEl = document.querySelector('#main-tabs');
   const tabEls = document.querySelectorAll('.tab');
   const viewEls = document.querySelectorAll('.view');
@@ -16,7 +22,6 @@ export function initAuth({ modal }) {
   const loginBtnEl = document.querySelector('#login-btn');
   const passwordEl = document.querySelector('#login-password');
   const toggleBtnEl = document.querySelector('#toggle-password');
-  const welcomeNameEl = document.querySelector('#welcome-name');
   const logoutBtnEl = document.querySelector('#logout-btn');
 
   // Elementos de recuperación de contraseña (US-07)
@@ -28,6 +33,8 @@ export function initAuth({ modal }) {
   const recoverResetFormEl = document.querySelector('#recover-reset-form');
   const recoverQuestionEl = document.querySelector('#recover-question');
 
+  
+
   let recoverEmail = '';
   let resetToken = '';
 
@@ -37,13 +44,26 @@ export function initAuth({ modal }) {
     });
   };
 
-  function showAuthenticated(user) {
-    tabsEl.hidden = true;
-    welcomeNameEl.textContent = user.nombre;
-    showView('welcome-view');
+function showAuthenticated(user) {
+    authWrapperEl.hidden = true;
+    dashboardEl.hidden = false;
+    welcomeUserNameEl.textContent = `Hola, ${user.nombre}`;
+    welcomeUserEmailEl.textContent = user.correo;
+
+    if (welcomeUserRoleEl) {
+      const isAdmin = user.rol === 'admin';
+      welcomeUserRoleEl.textContent = isAdmin ? 'Rol: Administrador' : 'Rol: Usuario';
+      welcomeUserRoleEl.classList.toggle('is-admin', isAdmin);
+    }
+
+    if (typeof onAuthenticated === 'function') {
+      onAuthenticated(user);
+    }
   }
 
   function showLoggedOut() {
+    dashboardEl.hidden = true;
+    authWrapperEl.hidden = false;
     tabsEl.hidden = false;
     tabEls.forEach((tab) => tab.classList.toggle('active', tab.dataset.view === 'login-view'));
     showView('login-view');

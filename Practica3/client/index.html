@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gestión de Usuarios</title>
@@ -10,12 +10,11 @@
     <main class="auth-wrapper">
       <section class="auth-card">
         <nav class="tabs" id="main-tabs">
-  <button type="button" class="tab active" data-view="login-view">Iniciar sesión</button>
-  <button type="button" class="tab" data-view="register-view">Registrar</button>
-  <button type="button" class="tab" data-view="list-view">Consultar</button>
-</nav>
+          <button type="button" class="tab active" data-view="login-view">Iniciar sesión</button>
+          <button type="button" class="tab" data-view="register-view">Registrar</button>
+        </nav>
 
-<div id="login-view" class="view">
+        <div id="login-view" class="view">
           <header class="auth-header">
             <h1>Iniciar sesión</h1>
           </header>
@@ -36,16 +35,8 @@
             <button type="submit" class="btn-submit" id="login-btn">Entrar</button>
           </form>
           <p class="form-links">
-  <button type="button" class="link-btn" id="forgot-link">¿Olvidé mi contraseña?</button>
-</p>
-        </div>
-
-<div id="welcome-view" class="view" hidden>
-          <header class="auth-header">
-            <h1>Bienvenido, <span id="welcome-name"></span></h1>
-            <p>Sesión iniciada correctamente</p>
-          </header>
-          <button type="button" class="btn-submit" id="logout-btn">Cerrar sesión</button>
+            <button type="button" class="link-btn" id="forgot-link">¿Olvidé mi contraseña?</button>
+          </p>
         </div>
 
         <div id="recover-view" class="view" hidden>
@@ -124,26 +115,157 @@
               <input id="respuestaSecreta" name="respuestaSecreta" type="password" autocomplete="off" />
               <span class="field-error" data-error-for="respuestaSecreta"></span>
             </div>
+            <!-- AGREGADO: Selector de rol en el registro -->
+            <div class="field">
+              <label for="rol">Tipo de cuenta (Rol)</label>
+              <select id="rol" name="rol">
+                <option value="usuario">Usuario</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
             <button type="submit" class="btn-submit" id="submit-btn">Registrar</button>
           </form>
         </div>
+        <!-- ELIMINADO: #list-view público (la consulta ahora vive solo en #view-dashboard) -->
+      </section>
+    </main>
 
-        <div id="list-view" class="view" hidden>
-          <header class="auth-header">
-            <h1>Usuarios</h1>
-            <p>Busca por ID, nombre o correo</p>
-          </header>
+    <!-- ========================================================================= -->
+    <!-- VISTA 4 (DASHBOARD) Y MODAL DE CREACIÓN / EDICIÓN                         -->
+    <!-- ========================================================================= -->
+    <main id="view-dashboard" class="dashboard-wrapper" hidden>
+      <section class="welcome-banner">
+        <div>
+          <span class="eyebrow">Sesión activa</span>
+          <h1 id="welcome-user-name">Hola, Usuario</h1>
+          <div class="welcome-role-row">
+            <span id="welcome-user-role" class="role-badge">Rol: Usuario</span>
+          </div>
+          <p id="welcome-user-email" class="muted-text"></p>
+        </div>
+        <div class="banner-actions">
+          <button type="button" id="btn-open-create-modal" class="btn-primary-auto">
+            + Nuevo usuario
+          </button>
+          <button type="button" id="logout-btn" class="btn-secondary">
+            Cerrar sesión
+          </button>
+        </div>
+      </section>
 
-          <form id="search-form" class="search-form">
-            <input id="search" type="search" aria-label="Buscar usuario" placeholder="Buscar..." />
-            <button type="submit" class="btn-small">Buscar</button>
-          </form>
+      <section class="panel-card">
+        <div class="panel-toolbar">
+          <div>
+            <h2>Usuarios registrados</h2>
+            <p class="muted-text">Consulta, edita o elimina registros del archivo JSON</p>
+          </div>
 
-          <p id="list-status" class="list-status"></p>
-          <ul id="user-list" class="user-list"></ul>
+          <div class="search-box">
+            <input
+              type="search"
+              id="user-search-input"
+              placeholder="Buscar por nombre, correo o ID..."
+            />
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Correo electrónico</th>
+                <!-- AGREGADO: Columna Rol -->
+                <th>Rol</th>
+                <th>Pregunta secreta</th>
+                <th>Última actualización</th>
+                <th class="text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p>No se encontraron usuarios que coincidan con tu búsqueda.</p>
         </div>
       </section>
     </main>
+
+    <!-- MODAL DE EDICIÓN / CREACIÓN RÁPIDA EN DASHBOARD (US-02 / US-04) -->
+    <div class="modal-backdrop" id="user-form-modal" role="dialog" aria-modal="true" hidden>
+      <div class="modal-card modal-lg">
+        <div class="modal-header-row">
+          <h2 id="user-modal-title">Editar usuario</h2>
+          <button type="button" class="btn-icon" id="close-user-modal" aria-label="Cerrar">✕</button>
+        </div>
+
+        <form id="dashboard-user-form" class="auth-form" novalidate>
+          <input type="hidden" id="edit-user-id" />
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="dash-name">Nombre</label>
+              <input id="dash-name" name="name" type="text" required />
+              <span class="field-error" data-error-for="name"></span>
+            </div>
+
+            <div class="field">
+              <label for="dash-email">Correo electrónico</label>
+              <input id="dash-email" name="email" type="email" required />
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dash-password">
+              Contraseña <small id="dash-pass-hint" class="muted-text">(déjalo vacío para conservar la actual)</small>
+            </label>
+            <div class="password-wrapper">
+              <input id="dash-password" name="password" type="password" placeholder="Mínimo 8 caracteres" />
+              <button type="button" class="btn-toggle-pass" data-target="dash-password">👁️</button>
+            </div>
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="dash-question">Pregunta secreta</label>
+              <input
+                id="dash-question"
+                name="secretQuestion"
+                type="text"
+                placeholder="Ej. Nombre de tu mascota"
+                required
+              />
+              <span class="field-error" data-error-for="secretQuestion"></span>
+            </div>
+
+            <div class="field">
+              <label for="dash-answer">
+                Respuesta secreta <small id="dash-ans-hint" class="muted-text">(opcional al editar)</small>
+              </label>
+              <input id="dash-answer" name="secretAnswer" type="text" placeholder="Nueva respuesta..." />
+              <span class="field-error" data-error-for="secretAnswer"></span>
+            </div>
+          </div>
+
+          <!-- AGREGADO: Selector de rol dentro del modal del dashboard -->
+          <div class="field" id="dash-rol-field">
+            <label for="dash-rol">Rol del usuario</label>
+            <select id="dash-rol" name="rol">
+              <option value="usuario">Usuario</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+
+          <div class="modal-actions-row">
+            <button type="button" class="btn-secondary" id="cancel-user-modal">Cancelar</button>
+            <button type="submit" class="btn-submit" id="dash-submit-btn">Guardar cambios</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
       <div class="modal-card" id="modal-card">
