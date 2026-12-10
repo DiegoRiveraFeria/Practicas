@@ -103,7 +103,7 @@ function showAuthenticated(user) {
     toggleBtnEl.setAttribute('aria-pressed', String(show));
   });
 
-  // US-06: Inicio de sesión
+  //  Inicio de sesión
   formEl.addEventListener('submit', async (event) => {
     event.preventDefault();
     const identificador = formEl.elements.identificador.value.trim();
@@ -132,7 +132,7 @@ function showAuthenticated(user) {
     }
   });
 
-  // US-08: Cierre de sesión
+  //Cierre de sesión
   logoutBtnEl.addEventListener('click', async () => {
     try {
       await logoutRequest();
@@ -143,7 +143,7 @@ function showAuthenticated(user) {
     showLoggedOut();
   });
 
-  // US-07: Abrir y cancelar recuperación de contraseña
+  // Abrir y cancelar recuperación de contraseña
   forgotLinkEl.addEventListener('click', () => {
     tabsEl.hidden = true;
     resetRecoveryFlow();
@@ -155,7 +155,7 @@ function showAuthenticated(user) {
     showLoggedOut();
   });
 
-  // US-07, Paso 1: Consultar pregunta secreta
+  // Consultar pregunta secreta
   recoverEmailFormEl.addEventListener('submit', async (event) => {
     event.preventDefault();
     const identificador = recoverEmailFormEl.elements.identificador.value.trim();
@@ -183,7 +183,7 @@ function showAuthenticated(user) {
     }
   });
 
-  // US-07, Paso 2: Verificar respuesta secreta
+  // Verificar respuesta secreta
   recoverAnswerFormEl.addEventListener('submit', async (event) => {
     event.preventDefault();
     const respuestaSecreta = recoverAnswerFormEl.elements.respuestaSecreta.value;
@@ -211,7 +211,7 @@ function showAuthenticated(user) {
     }
   });
 
-  // US-07, Paso 3: Guardar nueva contraseña
+  //Guardar nueva contraseña
   recoverResetFormEl.addEventListener('submit', async (event) => {
     event.preventDefault();
     const password = recoverResetFormEl.elements.password.value;
@@ -239,7 +239,7 @@ function showAuthenticated(user) {
     }
   });
 
-  // US-08: Restaurar sesión al recargar la página
+  //Restaurar sesión al recargar la página
   (async () => {
     if (!getToken()) return;
     try {

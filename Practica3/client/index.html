@@ -115,7 +115,7 @@
               <input id="respuestaSecreta" name="respuestaSecreta" type="password" autocomplete="off" />
               <span class="field-error" data-error-for="respuestaSecreta"></span>
             </div>
-            <!-- AGREGADO: Selector de rol en el registro -->
+
             <div class="field">
               <label for="rol">Tipo de cuenta (Rol)</label>
               <select id="rol" name="rol">
@@ -126,13 +126,10 @@
             <button type="submit" class="btn-submit" id="submit-btn">Registrar</button>
           </form>
         </div>
-        <!-- ELIMINADO: #list-view público (la consulta ahora vive solo en #view-dashboard) -->
+
       </section>
     </main>
 
-    <!-- ========================================================================= -->
-    <!-- VISTA 4 (DASHBOARD) Y MODAL DE CREACIÓN / EDICIÓN                         -->
-    <!-- ========================================================================= -->
     <main id="view-dashboard" class="dashboard-wrapper" hidden>
       <section class="welcome-banner">
         <div>
@@ -192,7 +189,7 @@
       </section>
     </main>
 
-    <!-- MODAL DE EDICIÓN / CREACIÓN RÁPIDA EN DASHBOARD (US-02 / US-04) -->
+
     <div class="modal-backdrop" id="user-form-modal" role="dialog" aria-modal="true" hidden>
       <div class="modal-card modal-lg">
         <div class="modal-header-row">
@@ -250,7 +247,6 @@
             </div>
           </div>
 
-          <!-- AGREGADO: Selector de rol dentro del modal del dashboard -->
           <div class="field" id="dash-rol-field">
             <label for="dash-rol">Rol del usuario</label>
             <select id="dash-rol" name="rol">

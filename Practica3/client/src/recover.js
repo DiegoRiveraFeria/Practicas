@@ -76,7 +76,7 @@ export function initRecover({ modal }) {
   const showError = (title, error) =>
     modal.open({ title, message: error.message, variant: 'error' });
 
-  // Paso 1: correo -> pregunta secreta
+  // correo -> pregunta secreta
   forms.email.addEventListener('submit', (event) => {
     event.preventDefault();
     const value = forms.email.elements.identificador.value.trim().toLowerCase();
@@ -98,7 +98,7 @@ export function initRecover({ modal }) {
     });
   });
 
-  // Paso 2: respuesta -> permiso temporal
+  //respuesta -> permiso temporal
   forms.answer.addEventListener('submit', (event) => {
     event.preventDefault();
     const respuesta = forms.answer.elements.respuestaSecreta.value;
@@ -121,7 +121,7 @@ export function initRecover({ modal }) {
     });
   });
 
-  // Paso 3: nueva contraseña
+  // nueva contraseña
   forms.reset.addEventListener('submit', (event) => {
     event.preventDefault();
     const password = forms.reset.elements.password.value;

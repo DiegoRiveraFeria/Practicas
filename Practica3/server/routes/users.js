@@ -23,7 +23,7 @@ function getRequester(req, users) {
   return users.find((u) => String(u.id) === String(session.userId)) || null;
 }
 
-// US-03: Consultar listado de usuarios (y filtrar con ?q=texto por ID, nombre o correo)
+// Consultar listado de usuarios (y filtrar con ?q=texto por ID, nombre o correo)
 router.get('/', async (req, res, next) => {
   try {
     const users = await readUsers();
@@ -45,7 +45,7 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-// US-03: Consultar detalle de un usuario específico por ID
+//Consultar detalle de un usuario específico por ID
 router.get('/:id', async (req, res, next) => {
   try {
     const users = await readUsers();
@@ -64,7 +64,7 @@ router.get('/:id', async (req, res, next) => {
   }
 });
 
-// US-02: Registrar usuario guardando contraseña, respuesta secreta con hash y rol
+//Registrar usuario guardando contraseña, respuesta secreta con hash y rol
 router.post('/', async (req, res, next) => {
   try {
     const { errors, cleanData } = validateCreateUserPayload(req.body);
@@ -116,7 +116,7 @@ router.post('/', async (req, res, next) => {
   }
 });
 
-// US-04: Actualizar usuario (admin edita a cualquiera; usuario normal solo su propia cuenta)
+// Actualizar usuario (admin edita a cualquiera; usuario normal solo su propia cuenta)
 router.put('/:id', async (req, res, next) => {
   try {
     const { errors, cleanData } = validateUpdateUserPayload(req.body);
@@ -185,7 +185,7 @@ router.put('/:id', async (req, res, next) => {
   }
 });
 
-// US-05: Eliminar usuario (solo permitido para administradores y no sobre sí mismos)
+// Eliminar usuario (solo permitido para administradores y no sobre sí mismos)
 router.delete('/:id', async (req, res, next) => {
   try {
     const result = await updateUsers((users) => {

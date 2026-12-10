@@ -27,7 +27,7 @@ const INVALID_MESSAGE = 'Correo o contraseña incorrectos.';
 // Hash falso: así tarda lo mismo si el usuario no existe y no se puede adivinar qué correos están registrados
 const DUMMY_HASH = hashPassword('contraseña-falsa');
 
-// US-06: Login
+//  Login
 router.post('/login', async (req, res, next) => {
   try {
     const identificador = String(req.body?.identificador ?? '').trim().toLowerCase();
@@ -78,7 +78,7 @@ router.get('/me', async (req, res, next) => {
   }
 });
 
-// Logout: destruye la sesión en el servidor
+//destruye la sesión en el servidor
 router.post('/logout', (req, res) => {
   const token = getTokenFromRequest(req);
   if (token) destroySession(token);
@@ -86,7 +86,7 @@ router.post('/logout', (req, res) => {
 });
 const normalizeId = (value) => String(value ?? '').trim().toLowerCase();
 
-// US-07, paso 1: devuelve SOLO la pregunta secreta (nunca la respuesta ni su hash)
+//devuelve SOLO la pregunta secreta (nunca la respuesta ni su hash)
 router.post('/recover/question', async (req, res, next) => {
   try {
     const identificador = normalizeId(req.body?.identificador);
@@ -108,7 +108,7 @@ router.post('/recover/question', async (req, res, next) => {
   }
 });
 
-// US-07, paso 2: valida la respuesta contra el hash y entrega un permiso temporal
+//valida la respuesta contra el hash y entrega un permiso temporal
 router.post('/recover/verify', async (req, res, next) => {
   try {
     const identificador = normalizeId(req.body?.identificador);
@@ -140,7 +140,7 @@ router.post('/recover/verify', async (req, res, next) => {
   }
 });
 
-// US-07, paso 3: guarda la nueva contraseña (hasheada) usando el permiso temporal
+//guarda la nueva contraseña (hasheada) usando el permiso temporal
 router.post('/recover/reset', async (req, res, next) => {
   try {
     const resetToken = String(req.body?.resetToken ?? '');
